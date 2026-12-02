@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinFreela — Emitir Recibo</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="bg-zinc-50 text-zinc-900 font-inter antialiased">
+
+  <!-- Container Principal (Sidebar Desktop + Conteúdo) -->
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- HEADER & NAVEGAÇÃO MOBILE (Visível apenas em telas menores que lg/1024px) -->
+    <header class="lg:hidden bg-white border-b border-zinc-200 sticky top-0 z-20">
+      <div class="px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="size-8 rounded-lg bg-zinc-900 text-white flex items-center justify-center font-bold text-sm">
+            FF
+          </div>
+          <span class="font-bold text-base tracking-tight text-zinc-900">FinFreela</span>
+        </div>
+        <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+          Outubro 2026
+        </span>
+      </div>
+
+      <!-- Menu Horizontal Mobile (Padrão Fintech App) -->
+      <nav aria-label="Menu Mobile" class="px-4 pb-2.5 flex items-center gap-2 overflow-x-auto text-sm">
+        <a href="#" class="px-3 py-1.5 rounded-lg text-zinc-600 hover:bg-zinc-100 whitespace-nowrap transition duration-200">
+          Painel
+        </a>
+        <a href="#" class="px-3 py-1.5 rounded-lg text-zinc-600 hover:bg-zinc-100 whitespace-nowrap transition duration-200">
+          Recebimentos
+        </a>
+        <a href="#" class="px-3 py-1.5 rounded-lg text-zinc-600 hover:bg-zinc-100 whitespace-nowrap transition duration-200">
+          Clientes
+        </a>
+        <a href="#" aria-current="page" class="px-3 py-1.5 rounded-lg bg-zinc-900 text-white font-medium whitespace-nowrap">
+          Emitir recibo
+        </a>
+      </nav>
+    </header>
+
+    <!-- SIDEBAR LATERAL DESKTOP (Visível a partir de lg/1024px) -->
+    <aside class="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-white border-r border-zinc-200">
+      <!-- Logo FinFreela -->
+      <div class="h-16 px-6 flex items-center gap-3 border-b border-zinc-100">
+        <div class="size-9 rounded-xl bg-zinc-900 text-white flex items-center justify-center font-bold text-base shadow-xs">
+          FF
+        </div>
+        <div>
+          <span class="font-bold text-lg tracking-tight text-zinc-900 block leading-none">FinFreela</span>
+          <span class="text-[11px] text-zinc-400 font-medium">Gestão para Freelancers</span>
+        </div>
+      </div>
+
+      <!-- Links de Navegação -->
+      <div class="flex-1 px-4 py-6 flex flex-col justify-between">
+        <div>
+          <p class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+            Menu
+          </p>
+          <nav aria-label="Menu Principal" class="flex flex-col gap-1">
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 transition duration-200">
+              <svg class="size-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+              Painel
+            </a>
+
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 transition duration-200">
+              <svg class="size-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Recebimentos
+            </a>
+
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 transition duration-200">
+              <svg class="size-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              Clientes
+            </a>
+
+            <a href="#" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold bg-zinc-900 text-white shadow-xs">
+              <svg class="size-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Emitir recibo
+            </a>
+          </nav>
+        </div>
+
+        <!-- Rodapé do Usuário na Sidebar -->
+        <div class="pt-4 border-t border-zinc-100 flex items-center gap-3 px-2">
+          <div class="size-9 rounded-full bg-zinc-200 text-zinc-700 font-semibold text-xs flex items-center justify-center">
+            TB
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-zinc-900 truncate">Thiago Balsemão</p>
+            <p class="text-xs text-zinc-500 truncate">Conta Freelancer</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ÁREA DE CONTEÚDO PRINCIPAL -->
+    <main class="flex-1 lg:pl-64">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+
+        <!-- Link de Retorno + Cabeçalho da Página -->
+        <div class="mb-6">
+          <a href="#" class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-900 transition duration-200 mb-3">
+            <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            Voltar para Recebimentos
+          </a>
+
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">
+                Emitir recibo
+              </h1>
+              <p class="text-sm text-zinc-500 mt-1">
+                Confira a pré-visualização, gere o PDF e envie ao cliente.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GRID PRINCIPAL: Formulário (Esquerda) + Pré-visualização do Recibo (Direita) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- COLUNA ESQUERDA (5 colunas no desktop): Dados do Recibo -->
+          <section aria-labelledby="titulo-dados-recibo" class="lg:col-span-5 bg-white border border-zinc-200 rounded-2xl p-5 sm:p-6 shadow-2xs">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-zinc-100">
+              <h2 id="titulo-dados-recibo" class="text-base font-bold text-zinc-900">
+                Dados do recibo
+              </h2>
+              <span class="text-xs font-medium text-zinc-400">Etapa 1 de 1</span>
+            </div>
+
+            <form action="#" method="post" class="flex flex-col gap-5">
+
+              <!-- Bloco: Recebimento -->
+              <div class="flex flex-col gap-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                  Recebimento
+                </span>
+
+                <div>
+                  <label for="selecionar-recebimento" class="block text-xs font-semibold text-zinc-700 mb-1.5">
+                    Selecionar recebimento
+                  </label>
+                  <div class="relative">
+                    <select id="selecionar-recebimento" name="recebimento" class="w-full appearance-none rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 pr-9 text-sm font-medium text-zinc-900 focus:border-zinc-900 focus:outline-none">
+                      <option value="0007" selected>Bárbara Costa — Landing page — R$ 4.250,00</option>
+                      <option value="0006">Eduardo Ramos — Logo e papelaria — R$ 2.200,00</option>
+                      <option value="0005">Helena — Design — R$ 2.000,00</option>
+                    </select>
+                    <svg class="size-4 text-zinc-500 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Grid interno: Valor e Cliente -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="valor-recibo" class="block text-xs font-semibold text-zinc-700 mb-1.5">
+                      Valor
+                    </label>
+                    <input id="valor-recibo" type="text" value="R$ 4.250,00" readonly class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm font-semibold text-zinc-900 focus:outline-none">
+                  </div>
+
+                  <div>
+                    <label for="cliente-recibo" class="block text-xs font-semibold text-zinc-700 mb-1.5">
+                      Cliente
+                    </label>
+                    <input id="cliente-recibo" type="text" value="Bárbara Costa" readonly class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm font-medium text-zinc-900 focus:outline-none">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bloco: Serviço Prestado -->
+              <div class="flex flex-col gap-3 pt-4 border-t border-zinc-100">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                  Serviço prestado
+                </span>
+
+                <div>
+                  <label for="descricao-servico" class="block text-xs font-semibold text-zinc-700 mb-1.5">
+                    Descrição do serviço
+                  </label>
+                  <input id="descricao-servico" type="text" value="Landing page" class="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 focus:border-zinc-900 focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="data-pagamento" class="block text-xs font-semibold text-zinc-700 mb-1.5">
+                      Data
+                    </label>
+                    <input id="data-pagamento" type="text" value="06/10/2026" class="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 focus:border-zinc-900 focus:outline-none">
+                  </div>
+
+                  <div>
+                    <label for="numero-recibo" class="block text-xs font-semibold text-zinc-700 mb-1.5">
+                      Número do recibo
+                    </label>
+                    <input id="numero-recibo" type="text" value="0007" readonly class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm font-mono font-semibold text-zinc-700 focus:outline-none">
+                  </div>
+                </div>
+                <p class="text-[11px] text-zinc-400">
+                  Numeração automática, sem repetição.
+                </p>
+              </div>
+
+              <!-- Botão Principal: Gerar PDF -->
+              <button type="button" class="w-full mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-900 px-4 py-3 text-sm font-semibold text-white hover:bg-zinc-800 transition duration-200 cursor-pointer">
+                <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Gerar recibo em PDF
+              </button>
+
+              <!-- Bloco: Compartilhar -->
+              <div class="pt-4 border-t border-zinc-100">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2.5">
+                  Compartilhar
+                </span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 hover:border-zinc-400 transition duration-200 cursor-pointer">
+                    <svg class="size-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    Enviar por e-mail
+                  </button>
+
+                  <button type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/60 px-3.5 py-2.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100/70 transition duration-200 cursor-pointer">
+                    <svg class="size-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    </svg>
+                    Enviar por WhatsApp
+                  </button>
+                </div>
+              </div>
+
+            </form>
+          </section>
+
+          <!-- COLUNA DIREITA (7 colunas no desktop): Documento Pré-visualização do Recibo -->
+          <section aria-labelledby="titulo-preview-recibo" class="lg:col-span-7">
+            <div class="bg-white border border-zinc-200 rounded-2xl p-6 sm:p-10 shadow-sm">
+
+              <!-- Cabeçalho do Documento -->
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-zinc-200">
+                <div>
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="size-6 rounded-md bg-zinc-900 text-white text-xs font-bold inline-flex items-center justify-center">
+                      FF
+                    </span>
+                    <span class="text-sm font-bold text-zinc-900">FinFreela</span>
+                  </div>
+                  <h2 id="titulo-preview-recibo" class="text-2xl font-extrabold tracking-tight text-zinc-900 uppercase">
+                    Recibo
+                  </h2>
+                  <p class="text-xs font-medium text-zinc-500 mt-0.5">
+                    Recibo nº <span class="font-mono font-semibold text-zinc-800">0007</span>
+                  </p>
+                </div>
+
+                <!-- Destaque do Valor Pago -->
+                <div class="sm:text-right bg-zinc-50 border border-zinc-200/80 rounded-xl px-4 py-3">
+                  <span class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                    Valor recebido
+                  </span>
+                  <span class="text-2xl sm:text-3xl font-extrabold text-zinc-900 tracking-tight">
+                    R$ 4.250,00
+                  </span>
+                  <span class="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                    ● Pago
+                  </span>
+                </div>
+              </div>
+
+              <!-- Declaração Formal -->
+              <div class="py-7 border-b border-zinc-100">
+                <p class="text-sm sm:text-base leading-relaxed text-zinc-700">
+                  Recebi de <strong class="font-semibold text-zinc-900">Bárbara Costa</strong> a importância de
+                  <strong class="font-semibold text-zinc-900">R$ 4.250,00 (quatro mil duzentos e cinquenta reais)</strong>,
+                  referente ao serviço de <strong class="font-semibold text-zinc-900">Landing page</strong>, conforme combinado.
+                </p>
+              </div>
+
+              <!-- Tabela / Grid de Metadados do Serviço -->
+              <div class="py-6 grid grid-cols-1 sm:grid-cols-2 gap-4 border-b border-zinc-200">
+                <div class="rounded-xl bg-zinc-50 p-3.5">
+                  <span class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                    Cliente
+                  </span>
+                  <span class="mt-1 block text-sm font-semibold text-zinc-900">
+                    Bárbara Costa
+                  </span>
+                </div>
+
+                <div class="rounded-xl bg-zinc-50 p-3.5">
+                  <span class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                    Serviço
+                  </span>
+                  <span class="mt-1 block text-sm font-semibold text-zinc-900">
+                    Landing page
+                  </span>
+                </div>
+
+                <div class="rounded-xl bg-zinc-50 p-3.5">
+                  <span class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                    Categoria
+                  </span>
+                  <span class="mt-1 block text-sm font-semibold text-zinc-900">
+                    Desenvolvimento
+                  </span>
+                </div>
+
+                <div class="rounded-xl bg-zinc-50 p-3.5">
+                  <span class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                    Data do pagamento
+                  </span>
+                  <span class="mt-1 block text-sm font-semibold text-zinc-900">
+                    06/10/2026
+                  </span>
+                </div>
+              </div>
+
+              <!-- Assinatura e Data de Emissão -->
+              <div class="pt-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                <div class="w-full sm:w-64">
+                  <div class="border-b border-zinc-400 pb-2 mb-1.5">
+                    <span class="font-serif italic text-lg text-zinc-700">Thiago Balsemão da Silva</span>
+                  </div>
+                  <p class="text-xs font-medium text-zinc-500">
+                    Assinatura do freelancer
+                  </p>
+                </div>
+
+                <p class="text-xs text-zinc-400 sm:text-right">
+                  Emitido em <span class="font-medium text-zinc-600">11 de outubro de 2026</span>
+                </p>
+              </div>
+
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>

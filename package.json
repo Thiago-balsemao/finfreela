@@ -1,0 +1,16 @@
+{
+  "name": "finfreela-recibo",
+  "version": "1.0.0",
+  "description": "Tela de Emissão de Recibos do projeto Fintech FinFreela - FIAP",
+  "main": "index.js",
+  "scripts": {
+    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/styles.css --watch"
+  },
+  "keywords": ["fintech", "tailwindcss", "fiap", "finfreela"],
+  "author": "Thiago Balsemão da Silva",
+  "license": "ISC",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "tailwindcss": "^4.1.18"
+  }
+}
